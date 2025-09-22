@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Assets And Media/favicon.png"
+    />
+    <title>T20 Opticals - Premium Eyewear & Vision Care</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Coming+Soon&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap");
+
+      :root {
+        /* --primary-red: #c60505;
+        --primary-black: #050505;
+        --light-gray: #eef1f2;
+        --white: #ffffff;
+        --glass-bg: rgba(255, 255, 255, 0.15);
+        --glass-border: rgba(255, 255, 255, 0.18); */
+        --primary-red: #c60505;
+        --primary-black: #121212;
+        --light-gray: #c5a0283d;
+        --white: #ffffff;
+        --glass-bg: #c5a02844;
+        --glass-border: rgba(255, 255, 255, 0.18);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Coming", sans-serif;
+        color: var(--primary-black);
+        background-color: var(--white);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Navigation */
+      header {
+        background-color: var(--glass-bg);
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        position: relative !important;
+        top: auto !important;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* margin-bottom: 10px; */
+        padding: 0px 10px;
+      }
+
+      .logo {
+        display: inline-block;
+        max-width: 180px; /* adjust as needed */
+        transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      }
+      .logo img:hover {
+        /* transform: scale(1.1); */
+        background-color: #c6050510;
+        /* border-radius: 35% 50% 40% 35%;  */
+        background: radial-gradient(circle, #c6050515 70%, transparent 100%);
+        transform: translateY(-2px);
+        /* shadow: 0 5px 15px rgba(202, 58, 58, 0.123); increase size on hover */
+      }
+      .logo span {
+        color: var(--primary-red);
+      }
+      .logo img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain; /* keeps aspect ratio */
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav li {
+        margin: 0 15px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--primary-black);
+        font-weight: 500;
+        font-size: 16px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      nav a:hover {
+        color: var(--primary-red);
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary-red);
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      .nav-buttons {
+        display: flex;
+        align-items: center;
+      }
+      .whatsapp-btn {
+        background-color: var(--primary-red);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .whatsapp-btn i {
+        margin-right: 8px;
+      }
+
+      .whatsapp-btn:hover {
+        background-color: #c60505;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(202, 59, 58, 0.3);
+      }
+      .whatsapp-btn .callIcon {
+        display: none;
+      }
+      /* Mobile Toggle */
+      .mobile-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      /* Modal Styles */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .contact-modal {
+        background-color: #f0e6c6;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 500px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transform: translateY(-50px);
+        opacity: 0;
+        transition: all 0.4s ease;
+      }
+
+      .modal-overlay.active .contact-modal {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .modal-header h2 {
+        color: var(--primary-black);
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+      }
+
+      .modal-header h2 i {
+        color: #25d366;
+        margin-right: 10px;
+        font-size: 28px;
+      }
+
+      .close-modal {
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #999;
+        transition: color 0.3s;
+      }
+
+      .close-modal:hover {
+        color: var(--primary-red);
+      }
+
+      .contact-options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .contact-option {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 1px solid #eee;
+      }
+
+      .contact-option:hover {
+        background-color: #f0f8ff;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-color: var(--light-blue);
+      }
+
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 20px;
+        color: white;
+      }
+
+      .icon-kannamangala {
+        background: linear-gradient(135deg, #457b9d, #1d3557);
+      }
+
+      .icon-ashok {
+        background: linear-gradient(135deg, #e63946, #c1121f);
+      }
+
+      .icon-chat {
+        background: linear-gradient(135deg, #25d366, #128c7e);
+      }
+
+      .contact-details {
+        flex-grow: 1;
+      }
+
+      .contact-details h3 {
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: var(--primary-black);
+      }
+
+      .contact-details p {
+        color: #666;
+        font-size: 15px;
+      }
+
+      .modal-footer {
+        text-align: center;
+        color: #888;
+        font-size: 14px;
+      }
+      /* GOOGlE MAPS SECTION */
+
+      .maps-directions-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 25px;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+
+      .Mapssection-title {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #2c3e50;
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .Mapssection-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        /* background: linear-gradient(90deg, #4285F4, #34A853); */
+        border-radius: 2px;
+      }
+
+      .maps-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+
+      .map-card {
+        flex: 1;
+        min-width: 300px;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .map-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .map-header {
+        padding: 20px;
+        background: linear-gradient(90deg, #c60505, #c60505);
+        color: white;
+        text-align: center;
+      }
+
+      /* .map-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        } */
+      /*         
+        .map-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        } */
+
+      .map-container {
+        height: 300px;
+        width: 100%;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        font-weight: 500;
+      }
+
+      .map-placeholder {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .map-placeholder i {
+        font-size: 3rem;
+        color: #4285f4;
+        margin-bottom: 15px;
+      }
+
+      .directions-form {
+        margin-top: 50px;
+        padding: 20px;
+        background: #f8f9fa;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #2c3e50;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #4285f4;
+        box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+      }
+
+      .get-directions {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #c60505, #c60505);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .get-directions:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .get-directions:active {
+        transform: translateY(0);
+      }
+
+      /* .info-text {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            color: #2e7d32;
+            font-size: 0.9rem;
+        }
+         */
+      /* Maps Responsive Design */
+      @media (max-width: 768px) {
+        .map-card {
+          min-width: 100%;
+        }
+        .maps-directions-container {
+          margin: 0 auto;
+          width: 600px;
+        }
+        .Mapssection-title {
+          font-size: 2rem;
+        }
+      }
+      @media (max-width: 657px) {
+        .maps-directions-container {
+          margin: 0 auto;
+          width: 400px;
+        }
+      }
+      @media (max-width: 400px) {
+        .maps-directions-container {
+          margin: 0 auto;
+          width: 300px;
+        }
+        #galleryTitle {
+          width: 250px;
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        nav ul {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: #f0e6c6;
+          flex-direction: column;
+          padding: 20px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul.active {
+          display: flex;
+        }
+
+        nav li {
+          margin: 10px 0;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .header-container {
+          padding: 10px;
+        }
+
+        .logo {
+          max-width: 150px;
+        }
+
+        .whatsapp-btn span {
+          display: none;
+        }
+
+        .whatsapp-btn {
+          padding: 12px;
+        }
+
+        .contact-modal {
+          padding: 20px;
+        }
+
+        .contact-option {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .contact-icon {
+          margin-right: 0;
+          margin-bottom: 10px;
+        }
+      }
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80")
+            no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        color: var(--white);
+        position: relative;
+        /* margin-top: 70px; */
+      }
+
+      .hero-content {
+        max-width: 650px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+      }
+
+      .primary-btn {
+        background-color: var(--primary-red);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .primary-btn:hover {
+        background-color: #c60505;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(202, 59, 58, 0.3);
+      }
+
+      .secondary-btn {
+        background-color: transparent;
+        color: white;
+        border: 2px solid white;
+        padding: 13px 28px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .secondary-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-3px);
+      }
+
+      /* Brands Section */
+      .brands-section {
+        padding: 80px 0;
+        background-color: var(--white);
+      }
+      .brandSectionSideHeadings {
+        margin: 20px 0px 50px 50px;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--primary-black);
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #555;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .brands-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 30px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .brand-card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 25px 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 150px;
+      }
+
+      .brand-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .brand-card i {
+        font-size: 3rem;
+        color: var(--primary-red);
+        margin-bottom: 15px;
+      }
+
+      .brand-card h3 {
+        font-size: 1.25rem;
+      }
+      .brand-card img.vision {
+        width: 200px;
+      }
+      .brand-card img.Nova {
+        width: 200px;
+      }
+      .brand-card img.asahi {
+        width: 200px;
+      }
+      .brand-card img.carrera {
+        width: 200px;
+      }
+      .brand-card img.page4 {
+        width: 200px;
+      }
+      .brand-card img.IRUS {
+        width: 160px;
+      }
+      .brand-card img.rayban {
+        width: 180px;
+      }
+      .brand-card img.vogue {
+        width: 180px;
+      }
+      .brand-card img.oakley {
+        width: 180px;
+      }
+      .brand-card img.frenchconnection {
+        width: 180px;
+      }
+      .brand-card img.armani {
+        width: 180px;
+      }
+      .brand-card img.seventhstreet {
+        width: 160px;
+      }
+      /* Categories Section */
+      .categories-section {
+        padding: 80px 0;
+      }
+
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .category-card {
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        cursor: pointer;
+      }
+
+      .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .category-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .category-card:hover .category-img {
+        transform: scale(1.05);
+      }
+
+      .category-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        padding: 30px 20px;
+        color: white;
+      }
+
+      .category-overlay h3 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        overflow: auto;
+      }
+
+      .modal-content {
+        background-color: white;
+        margin: 5% auto;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 900px;
+        width: 90%;
+        position: relative;
+        animation: modalopen 0.4s;
+        padding-bottom: 100px;
+      }
+
+      @keyframes modalopen {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .close {
+        position: absolute;
+        right: 25px;
+        top: 15px;
+        color: #aaa;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close:hover {
+        color: #333;
+      }
+
+      .gallery-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .gallery-main {
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      .gallery-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        margin-top: 10px;
+      }
+
+      .gallery-thumbnails {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .gallery-thumbnails img {
+        width: 100px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .gallery-thumbnails img:hover {
+        transform: scale(1.1);
+      }
+      .explore-btn {
+        display: inline-block;
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        background-color: #c60505; /* red */
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        z-index: 10;
+      }
+
+      .explore-btn:hover {
+        background-color: rgb(180, 38, 50); /* darker red on hover */
+      }
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .gallery-main {
+          height: 300px;
+        }
+
+        .modal-content {
+          margin: 10% auto;
+          padding: 20px;
+          padding-bottom: 100px;
+        }
+      }
+      /* Why Choose Section */
+      .why-choose {
+        padding: 80px 0;
+        background-color: var(--light-gray);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background-color: var(--primary-red);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        color: var(--primary-red);
+        margin-bottom: 20px;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+
+      /* Testimonials */
+      .testimonials-section {
+        padding: 80px 0;
+      }
+
+      .testimonials-container {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .testimonial-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin: 20px;
+        position: relative;
+      }
+
+      .testimonial-card::before {
+        /* content: """; */
+        font-size: 5rem;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        color: var(--primary-red);
+        opacity: 0.1;
+        font-family: "Playfair Display", serif;
+      }
+
+      .testimonial-content {
+        font-size: 1.1rem;
+        font-style: italic;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+      }
+
+      .author-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 15px;
+        border: 2px solid var(--primary-red);
+      }
+
+      .author-info h4 {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+      }
+
+      .author-info p {
+        color: #777;
+      }
+
+      /* Services Section */
+      .services-section {
+        padding: 80px 0;
+        background-color: var(--light-gray);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .service-card {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .service-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .service-content {
+        padding: 30px;
+      }
+
+      .service-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--primary-black);
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 100px 0;
+        background: linear-gradient(
+            /* rgba(202, 59, 58, 0.9),
+            rgba(202, 59, 58, 0.9) */
+              var(--light-gray),
+            var(--light-gray)
+          ),
+          url("/Assets And Media/EYE-EXAM-HEADER.png") center center/cover;
+        text-align: center;
+        color: white;
+      }
+
+      .cta-content {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta-content h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+      }
+
+      .cta-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--primary-black);
+        color: rgba(255, 255, 255, 0.671);
+        padding: 70px 0 30px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .footer-col h3 {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        color: var(--white);
+        position: relative;
+      }
+
+      .footer-col h3::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 50px;
+        height: 2px;
+        background-color: var(--primary-red);
+      }
+
+      .footer-col ul {
+        list-style: none;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 12px;
+      }
+
+      .footer-col ul li a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--white);
+      }
+
+      .contact-info {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .contact-info i {
+        color: var(--primary-red);
+        margin-right: 15px;
+        margin-top: 5px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #222;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary-red);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #333;
+        font-size: 0.9rem;
+        color: #888;
+      }
+
+      /* Glass Morphism */
+      .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fadeInUp {
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+
+      /* Mobile Navigation */
+      .mobile-toggle {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+/* Youtube video section */
+.ytv-embed-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .ytv-embed-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+  
+  .ytv-video-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .ytv-video-item {
+    flex: 1;
+    min-width: 300px;
+    max-width: 560px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .ytv-video-item:hover {
+    transform: translateY(-5px);
+  }
+  
+  .ytv-video-player {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+  }
+  
+  .ytv-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  
+  .ytv-video-title {
+    padding: 15px;
+    margin: 0;
+    font-size: 18px;
+    color: #222;
+    text-align: center;
+    background: #f9f9f9;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .ytv-video-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .ytv-video-item {
+      width: 100%;
+    }
+  }
+
+
+      /* Responsive Styles */
+      @media (max-width: 1156px) {
+        .brandSectionSideHeadings {
+          margin: 20px 0px 20px 0px;
+        }
+      }
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+        .brands-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+        .brand-card img.vision {
+          width: 140px;
+        }
+        .brand-card img.Nova {
+          width: 140px;
+        }
+        .brand-card img.asahi {
+          width: 140px;
+        }
+        .brand-card img.carrera {
+          width: 140px;
+        }
+        .brand-card img.page4 {
+          width: 140px;
+        }
+        .brand-card img.IRUS {
+          width: 130px;
+        }
+        .brand-card img.rayban {
+          width: 130px;
+        }
+        .brand-card img.vogue {
+          width: 130px;
+        }
+        .brand-card img.oakley {
+          width: 130px;
+        }
+        .brand-card img.frenchconnection {
+          width: 130px;
+        }
+        .brand-card img.armani {
+          width: 130px;
+        }
+        .brand-card img.seventhstreet {
+          width: 130px;
+        }
+      }
+      @media (max-width: 900px) {
+        .header-container {
+          height: 100px;
+        }
+        .mobile-toggle {
+          display: block;
+          z-index: 1000;
+          margin-top: 20px;
+        }
+        nav {
+          flex: 0;
+        }
+
+        nav ul {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          background: #f0e6c6;
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          transform: translateY(-150%);
+          transition: transform 0.4s ease;
+          margin-top: 20px;
+        }
+        .logo {
+          position: absolute;
+          left: 50%;
+          top: 55%;
+          transform: translate(-50%, -50%);
+          max-width: 160px;
+          z-index: 995; /* above nav but below buttons (if needed) */
+        }
+        nav ul.active {
+          transform: translateY(0);
+        }
+
+        nav li {
+          margin: 15px 0;
+        }
+        .nav-buttons {
+          display: inline-block;
+
+          justify-self: end;
+        }
+        .whatsapp-btn {
+          margin-top: 10px;
+        }
+      }
+      @media (max-width: 800px) {
+        .header-container {
+          grid-template-columns: auto 1fr auto; /* keep them in one line */
+        }
+      }
+      @media (max-width: 768px) {
+        .mobile-toggle {
+          display: block;
+        }
+
+        nav ul {
+          position: absolute;
+          top: 70px;
+          left: 0;
+          background: #f0e6c6;
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          transform: translateY(-150%);
+          transition: transform 0.4s ease;
+        }
+
+        nav ul.active {
+          transform: translateY(0);
+        }
+
+        nav li {
+          margin: 15px 0;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+
+        .cta-content h2 {
+          font-size: 2.2rem;
+        }
+        .whatsapp-btn span {
+          display: none;
+        }
+
+        .whatsapp-btn i {
+          margin-right: 0;
+          font-size: 22px;
+        }
+
+        .whatsapp-btn {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0;
+        }
+        .whatsapp-btn .callIcon {
+          display: block;
+        }
+      }
+    </style>
+    <meta
+      name="description"
+      content="Premium eyewear, prescription lenses, and contact lenses from trusted brands. Primary eye check-ups, repairs, and dispensing. Chat on WhatsApp or visit."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Open Graph for social sharing -->
+    <meta
+      property="og:title"
+      content="T20 Opticals | Premium Eyewear in Bengaluru"
+    />
+    <meta
+      property="og:description"
+      content="Explore frames, sunglasses, and lenses from global brands. Book an eye test or chat with us on WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://t20opticals.in/" />
+    <meta property="og:image" content="https://t20opticals.in/favicon.png" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:description"
+      content="Premium eyewear & lenses with expert dispensing. Visit our stores or message us on WhatsApp."
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-container">
+        <div class="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="logo">
+          <a href="/index.html"
+            ><img src="/Assets And Media/LogoWhiteBG.png" alt="T20 Opticals"
+          /></a>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#maps">Our Stores</a></li>
+            <li><a href="#cta-section">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-buttons">
+          <a href="#" class="whatsapp-btn" id="whatsappBtn">
+            <!-- <i class="fab fa-whatsapp"></i> -->
+            <img
+              class="callIcon"
+              src="/Assets And Media/clipart1101624.png"
+              alt="call"
+              style="width: 20px"
+            />
+            <span>Reach Out Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- WhatsApp Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+      <div class="contact-modal">
+        <div class="modal-header">
+          <h2>
+            <!-- <i class="fab fa-whatsapp"></i>  -->
+            Call or Chat – Your Choice
+          </h2>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="contact-options">
+          <div class="contact-option" data-phone="+916360866609">
+            <div class="contact-icon icon-kannamangala">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Kannamangala Branch</h3>
+              <p>+91 6360866609</p>
+            </div>
+          </div>
+          <div class="contact-option" data-phone="+919845697222">
+            <div class="contact-icon icon-ashok">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Ashok Nagar Branch</h3>
+              <p>+91 9845697222</p>
+            </div>
+          </div>
+          <div class="contact-option" data-action="chat">
+            <div class="contact-icon icon-chat">
+              <i class="fas fa-comment-dots"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Chat on WhatsApp</h3>
+              <p>Start a conversation with us</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <p>We'll get back to you as soon as possible</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Vision Care Defined.</h1>
+          <p>
+            Premium eyewear, prescription lenses, and global brands — crafted to
+            suit your lifestyle and vision needs
+          </p>
+          <div class="hero-buttons">
+            <a href="#products" class="primary-btn">Find Your Perfect Frame</a>
+            <a href="#cta-section" class="secondary-btn">Book Eye Test</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories section Or explore collection section -->
+
+    <section class="categories-section" id="products">
+      <div class="container">
+        <div class="section-title">
+          <h2>Explore Our Collections</h2>
+          <p>
+            Find eyewear that complements your style and meets your vision needs
+          </p>
+        </div>
+        <div class="categories-grid">
+          <div class="category-card" onclick="openGallery('prescription')">
+            <img
+              src="/Assets And Media/New folder/Prescription/PrescriptionGlasses.jpg"
+              alt="Prescription Eyewear"
+              class="category-img"
+            />
+            <div class="category-overlay">
+              <h3>Prescription Eyewear</h3>
+              <p>Customized vision solutions</p>
+            </div>
+          </div>
+          <div class="category-card" onclick="openGallery('sunglasses')">
+            <img
+              src="/Assets And Media/New folder/Sunglasses/SunGlasses.jpg"
+              alt="Designer Sunglasses"
+              class="category-img"
+            />
+            <div class="category-overlay">
+              <h3>Designer Sunglasses</h3>
+              <p>Style and UV protection</p>
+            </div>
+          </div>
+          <div class="category-card" onclick="openGallery('contacts')">
+            <img
+              src="/Assets And Media/5-Things-to-remember-when-you-wear-Contact-Lenses.jpg"
+              alt="Contact Lenses"
+              class="category-img"
+            />
+            <div class="category-overlay">
+              <h3>Contact Lenses</h3>
+              <p>Comfortable and convenient</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeGallery()">&times;</span>
+        <h2 id="galleryTitle">Gallery Title</h2>
+        <div class="gallery-container">
+          <div class="gallery-main">
+            <img id="mainGalleryImage" src="" alt="Main Gallery Image" />
+          </div>
+          <h3 id="galleryBrandName"></h3>
+          <p id="galleryDescription"></p>
+          <div class="gallery-thumbnails">
+            <!-- Thumbnails will be inserted here by JavaScript -->
+          </div>
+          <a href="#maps" class="explore-btn" id="expBtnShopMaps"
+            >Discover More in Store</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample product data - replace with your actual products
+      const productGalleries = {
+        prescription: {
+          title: "Prescription Eyewear Collection",
+          images: [
+            {
+              src: "/Assets And Media/New folder/Prescription/1.png",
+              alt: "A sleek blend of dark blue and transparent tones, the David Jones DJ-2183 frame offers a modern yet subtle look. Perfect for elevating both men’s and women’s collections.",
+              brandname: "David Jones DJ-2183 – Dark Blue & Transparent",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/2.jpg",
+              alt: "The Eyrus 6662 in Dark Blue brings a bold and refined style with its deep blue tone, perfect for a modern and versatile everyday look.",
+              brandname: "Eyrus 6662 – Dark Blue",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/3.jpg",
+              alt: "The David Jones DJ-2208 in Transparent finish offers a sleek, minimalist look that highlights modern style, suitable for both men’s and women’s collections.",
+              brandname: "David Jones DJ-2208 – Transparent ",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/4.jpg",
+              alt: "The David Jones DJ-2208 in Black brings a timeless, versatile design with a bold edge, making it a perfect everyday accessory for effortless style.",
+              brandname: "David Jones DJ-2208 – Black",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/5.jpg",
+              alt: "The David Jones DJ-2210 in Transparent Brown combines a modern see-through design with warm earthy tones, offering a chic and unique look for fashion-forward styling.",
+              brandname: "David Jones DJ-2210 – Transparent Brown",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/6.jpg",
+              alt: "The David Jones DJ-2217 in Transparent design delivers a sleek, minimalist style with a contemporary edge, perfect for versatile everyday fashion.",
+              brandname: "David Jones DJ-2217 – Transparent",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/7.jpg",
+              alt: "The Eyrus 6662 in Demi Amber blends warm amber tones with a timeless demi finish, giving a classic yet fashionable look suitable for any occasion.",
+              brandname: "Eyrus 6662 – Demi Amber",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/8.jpg",
+              alt: "The Eyrus 9983 in Matte Green offers a bold yet refined style, combining a smooth matte finish with a modern frame design for a standout everyday look.",
+              brandname: "Eyrus 9983 – Matte Green",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/9.jpg",
+              alt: "The Eyrus 9986 blends elegance and trend, pairing a wine-tinted transparent base with a matte purple finish. A unique color fusion that delivers both sophistication and modern style.",
+              brandname: "Eyrus 9986 – Wine Transparent & Matte Purple ",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/10.png",
+              alt: "The Eyrus 6662 in Transparent Blue features a sleek, modern design with a clear blue finish, offering a lightweight and stylish look that suits any occasion.",
+              brandname: "Eyrus 6662 – Transparent Blue",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/11.png",
+              alt: "A bold and stylish frame from the David Jones collection in a striking purple finish. Perfect for those who want to stand out with confidence and elegance, available for both men and women.",
+              brandname: "David Jones DJ-1834 – Purple ",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/12.png",
+              alt: "The Eyrus 6662 in Brown & Matte Brown blends a warm classic tone with a matte finish, creating a versatile frame that’s both stylish and comfortable for everyday wear.",
+              brandname: "Eyrus 6662 – Brown & Matte Brown",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/13.jpg",
+              alt: "The Eyrus 9988 in Baby Pink is a soft yet stylish choice, combining subtle charm with a modern edge. Perfect for those who love a fresh, youthful, and trendy look.",
+              brandname: "Eyrus 9988 – Baby Pink",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/14.jpg",
+              alt: "The Eyrus 9988 in Rose & Matte Purple blends elegance with boldness. Its two-tone finish creates a unique and fashionable style that stands out effortlessly.",
+              brandname: "Eyrus 9988 – Rose & Matte Purple",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/15.jpg",
+              alt: "A timeless frame from the David Jones collection, blending matte gold and silver tones for a bold yet refined look. Perfectly designed for both men and women who want elegance with modern style.",
+              brandname: "David Jones DJ-0410 – Matte Gold & Silver",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/16.png",
+              alt: "The Eyrus 6662 in Transparent Blue brings a fresh and modern vibe with its clear blue frame, offering a stylish yet versatile look for everyday wear.",
+              brandname: "Eyrus 6662 – Transparent Blue",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/17.jpg",
+              alt: "A classic from the David Jones collection in rich demi amber tones. Designed for both men and women, this frame adds warmth and sophistication to any look.",
+              brandname: "David Jones DJ-1833 – Demi Amber",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/18.jpg",
+              alt: "The Eyrus 9993 Transparent frame is minimalistic and versatile, designed to complement any look. Its clear finish adds a modern, lightweight, and effortless appeal.",
+              brandname: "Eyrus 9993 – Transparent",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/19.jpg",
+              alt: "A bold mix of purple and green, the David Jones DJ-4502 brings a fashionable edge to everyday wear. Designed to stand out in both men’s and women’s collections.",
+              brandname: "David Jones DJ-4502 – Purple & Green",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/20.jpg",
+              alt: "The David Jones DJ-2183 in Transparent Aqua Blue blends clarity with a refreshing tone, making it a versatile choice for both men and women’s collections.",
+              brandname: "David Jones DJ-2183 – Transparent Aqua Blue",
+            },
+
+            {
+              src: "/Assets And Media/New folder/Prescription/21.jpg",
+              alt: "A classic from the David Jones collection in rich demi amber tones. Designed for both men and women, this frame adds warmth and sophistication to any look.",
+              brandname: "David Jones DJ-1833 – Demi Amber",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/22.jpg",
+              alt: "A bold and stylish frame from the David Jones collection in a striking purple finish. Perfect for those who want to stand out with confidence and elegance, available for both men and women.",
+              brandname: "David Jones DJ-1834 – Purple",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/23.jpg",
+              alt: "A sleek combination of black and red, the David Jones DJ-2143 frame offers a modern and dynamic look. Designed to complement both men’s and women’s collections with a bold touch of style.",
+              brandname: "David Jones DJ-2143 – Black & Red",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/24.jpg",
+              alt: "The Eyrus 17005 Grey Transparent frame blends subtle elegance with modern style. Its translucent grey tone offers a sophisticated yet versatile look, perfect for both casual and professional wear.",
+              brandname: "Eyrus 17005 – Grey Transparent",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/25.jpg",
+              alt: "The David Jones DJ-2266 in Transparent & Matte Dark Blue offers a refined balance of modern clarity and deep sophistication, perfect for everyday wear with a touch of style.",
+              brandname: "David Jones DJ-2266 – Transparent & Matte Dark Blue",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/26.jpg",
+              alt: "The Eyrus 17005 Transparent frame brings a clean, minimal, and versatile style. Its clear design makes it a timeless choice that pairs effortlessly with any look.",
+              brandname: "Eyrus 17005 – Transparent ",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/27.jpg",
+              alt: "The Creyons 8501 Blue frame adds a bold and modern touch to your look. Its deep blue finish offers a stylish balance of sophistication and everyday wearability.",
+              brandname: "Creyons 8501 – Blue",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/28.jpg",
+              alt: "The Creyons 8506 Green & Silver frame is a sleek men’s design that blends classic metallic silver with a bold green touch. Its dual-tone finish gives it a modern edge, making it perfect for men who want a refined yet stylish everyday look.",
+              brandname: "Creyons 8506 – Green & Silver (Men’s Eyeglasses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/29.jpg",
+              alt: "The Creyons 8510 Black & Gold frame is a premium men’s eyeglass design with a bold black body accented by elegant gold detailing. Its 54-18-145 size ensures a comfortable fit, while the black-gold contrast adds a touch of sophistication and luxury to any look.",
+              brandname:
+                "Creyons 8510 54-18-145 – Black & Gold (Men’s Eyeglasses) ",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/30.jpg",
+              alt: "The Creyons 8515 in Matte Black & Gunmetal is a sleek men’s eyeglass frame that blends modern minimalism with durability. Its matte black body is complemented by gunmetal accents, creating a sharp and versatile design suitable for both professional and casual wear.",
+              brandname:
+                "Creyons 8515 Matte Black & Gunmetal (Men’s Eyeglasses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/31.jpg",
+              alt: "Stylish men’s frame in brown with gold accents, combining elegance and comfort.",
+              brandname: "Creyons 8516 Brown & Gold (Men’s Eyeglasses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/32.jpg",
+              alt: "Classic black frame with gold detailing, perfect for a sharp and modern men’s look.",
+              brandname: "Creyons 8517 Black & Gold (Men’s Eyeglasses) ",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/33.jpg",
+              alt: "A sleek men’s frame combining bold black with refined gunmetal accents. Designed for everyday wear, it balances durability with a modern style that works well for both professional and casual looks.",
+              brandname: "Creyons 8517 Black & Gunmetal (Men’s Eyeglasses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/34.jpg",
+              alt: "A stylish women’s frame featuring a unique green finish with elegant gold detailing. Lightweight and modern, it adds a touch of sophistication while remaining comfortable for daily wear.",
+              brandname: "Creyons 8519 Green & Gold (Women’s Eyeglasses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Prescription/35.jpg",
+              alt: "Sleek men’s frame in dark blue with refined silver accents. Designed for a sharp, modern look while ensuring everyday comfort and durability.",
+              brandname: "Creyons 8520 Dark Blue & Silver (Men’s Eyeglasses)",
+            },
+          ],
+        },
+        sunglasses: {
+          title: "Designer Sunglasses Collection",
+          images: [
+            {
+              src: "/Assets And Media/New folder/Sunglasses/1.jpg",
+              alt: "Matto NV7118F01 – Trendy hexagon sunglasses for men, crafted from durable TR-90 for comfort and style. Lightweight full-rim design with UV protection, perfect for a modern fashionable look.",
+              brandname: "Matto NV7118F01 Hexagon Sunglasses for Men",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/2.jpg",
+              alt: "Trendy hexagon sunglasses for men in matte navy blue, crafted from durable TR-90 material. Lightweight full-rim design that blends comfort, easy maintenance, and a fashionable edge.",
+              brandname: "Shore NV0421F03",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/3.jpg",
+              alt: "Stylish wanderer-shaped sunglasses designed for teens, crafted from durable TR-90 material. Lightweight, easy to maintain, and offers UV protection for all-day comfort and style.",
+              brandname: "Jaycee NV3916F01",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/4.jpg",
+              alt: "Trendy wrap-around sports sunglasses made from durable TR-90 material, offering style and comfort. Designed for active wear with easy maintenance and full UV protection.",
+              brandname: "Rudi NV6117F01",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/5.jpg",
+              alt: "Stylish square sunglasses for women crafted from durable TR-90 material for comfort and easy maintenance. Fashion-forward design with full UV protection for everyday wear.",
+              brandname: "Ramona NV2618F02",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/6.jpg",
+              alt: "Trendy wrap-around sports sunglasses made with strong polycarbonate for durability and comfort. Offers a stylish design with full UV protection for active lifestyles.",
+              brandname: "Carlos NV9018F02",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/7.jpg",
+              alt: "Stylish wanderer-shaped full-rim sunglasses crafted for men, blending modern design with all-day comfort. Perfect eyewear choice to complement casual and fashionable looks.",
+              brandname: "Allen NV0113F01",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/8.jpg",
+              alt: "Trendy wrap-around full-rim sports sunglasses designed for an active lifestyle. Made with durable polycarbonate, offering superior comfort and reliable UV protection.",
+              brandname: "Hurricane NV5917F01",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/9.jpg",
+              alt: "Stylish shiny blue rectangular sunglasses for women made with lightweight TR90 material. Fashionable, easy to maintain, and perfect for everyday wear.",
+              brandname: "Cleo NV0713F09",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/10.jpg",
+              alt: "Scott Unisex Sunglasses Protective Plastic Rectangle Green With Grey Polarized Lenses",
+              brandname: "SCOTT SC2929PL C4 51 SUNGLASSES",
+            },
+            {
+              src: "/Assets And Media/New folder/Sunglasses/11.jpg",
+              alt: "Unisex full-rim rectangular sunglasses crafted from premium acetate with polarized lenses. Stylish, durable, and comfortable for all-day wear.",
+              brandname: "Scott Sunglasses SC10016PL",
+            },
+          ],
+        },
+        contacts: {
+          title: "Contact Lenses Collection",
+          images: [
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/1.png",
+              alt: "Experience long-lasting comfort with ACUVUE Oasys contact lenses, designed with Hydraclear Plus technology to keep your eyes moist and fresh. Offers UV blocking protection and is ideal for all-day wear.",
+              brandname: "ACUVUE Oasys with Hydraclear Plus (12 Lenses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/2.png",
+              alt: "Experience long-lasting comfort with Air Optix Plus HydraGlyde, featuring SmartShield® Technology and HydraGlyde® Moisture Matrix for enhanced hydration and protection.",
+              brandname: "Air Optix Plus HydraGlyde Contact Lenses",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/3.png",
+              alt: "Aspire GO MAX Toric daily lenses provide clear vision for astigmatism with silicone hydrogel material, all-day comfort, and built-in UV blocking.",
+              brandname: "Aspire GO MAX Toric Daily Contact Lenses (30 Lenses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/4.jpg",
+              alt: "Aspire PRO Toric monthly lenses deliver stable vision correction for astigmatism, combining silicone hydrogel technology with lasting comfort.",
+              brandname: "Aspire PRO Toric Monthly Contact Lenses (3 Lenses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/5.png",
+              alt: "Acuvue 2 lenses offer crisp vision, easy handling, and UV protection in a comfortable bi-weekly wear design.",
+              brandname: "Acuvue 2 Contact Lenses (6 Lenses)",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/6.png",
+              alt: "Designed for astigmatism, these monthly soft contact lenses provide clear, stable vision and lasting comfort. Made with Alphafilcon A, they ensure moisture retention and reliable performance throughout the day.",
+              brandname:
+                "Bausch & Lomb SofLens Toric for Astigmatism – 6 Lenses",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/7.jpg",
+              alt: "Daily disposable lenses infused with LACREON technology for all-day moisture and comfort. Offers UV blocking and crisp vision, perfect for convenience and eye health.",
+              brandname: "Acuvue 1-Day Moist with LACREON – 30 Lenses",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/8.jpg",
+              alt: "Third-generation silicone hydrogel lenses that deliver high oxygen flow, all-day comfort, and UV blocking. Ideal for monthly wear with lasting clarity and eye health support.",
+              brandname:
+                "CooperVision Aspire Air Monthly Contact Lenses – 6 Lenses",
+            },
+            {
+              src: "/Assets And Media/New folder/Contact Lenses/9.png",
+              alt: "Bi-weekly lenses offering exceptional comfort and hydration with HYDRACLEAR Plus technology. Provides UV blocking and superior visual clarity for everyday use.",
+              brandname: "Acuvue Oasys with HYDRACLEAR Plus – 12 Lenses",
+            },
+          ],
+        },
+      };
+
+      function openGallery(category) {
+        const modal = document.getElementById("galleryModal");
+        const gallery = productGalleries[category];
+
+        document.getElementById("galleryTitle").textContent = gallery.title;
+
+        // Set first image + description + brand when opening
+        document.getElementById("mainGalleryImage").src = gallery.images[0].src;
+        document.getElementById("mainGalleryImage").alt = gallery.images[0].alt;
+        document.getElementById("galleryDescription").textContent =
+          gallery.images[0].alt || "";
+        document.getElementById("galleryBrandName").textContent =
+          gallery.images[0].brandname || "";
+
+        const thumbnailsContainer = document.querySelector(
+          ".gallery-thumbnails"
+        );
+        thumbnailsContainer.innerHTML = "";
+
+        gallery.images.forEach((image, index) => {
+          const thumbnail = document.createElement("img");
+          thumbnail.src = image.src;
+          thumbnail.alt = image.alt;
+          thumbnail.onclick = () => {
+            document.getElementById("mainGalleryImage").src = image.src;
+            document.getElementById("mainGalleryImage").alt = image.alt;
+            document.getElementById("galleryDescription").textContent =
+              image.alt || "";
+            document.getElementById("galleryBrandName").textContent =
+              image.brandname || "";
+          };
+          thumbnailsContainer.appendChild(thumbnail);
+        });
+
+        modal.style.display = "block";
+      }
+
+      function closeGallery() {
+        document.getElementById("galleryModal").style.display = "none";
+      }
+
+      // Close modal when clicking outside of it
+      window.onclick = function (event) {
+        const modal = document.getElementById("galleryModal");
+        const expBtn = document.getElementById("expBtnShopMaps");
+        if (event.target == modal || event.target == expBtn) {
+          closeGallery();
+        }
+      };
+
+      ///Google Maps sections
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add click event to direction buttons
+        const directionButtons = document.querySelectorAll(".get-directions");
+
+        directionButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const link = this.getAttribute("data-link");
+            if (link) {
+              window.open(link, "_blank"); // opens in new tab
+            }
+          });
+        });
+
+        // Add focus styles for inputs
+        const inputs = document.querySelectorAll("input");
+        inputs.forEach((input) => {
+          input.addEventListener("focus", function () {
+            this.parentElement.classList.add("focused");
+          });
+
+          input.addEventListener("blur", function () {
+            this.parentElement.classList.remove("focused");
+          });
+        });
+      });
+    </script>
+    <!-- Why Choose Section -->
+    <section class="why-choose" id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose T20 Opticals</h2>
+          <p>Experience the difference with our premium services</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <h3>Premium Quality</h3>
+            <p>
+              We offer only the highest quality lenses and frames from
+              world-renowned brands
+            </p>
+          </div>
+          <div class="feature-card fadeInUp delay-1">
+            <div class="feature-icon">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <h3>Expert Fitting</h3>
+            <p>
+              Our experienced optometrists ensure perfect fit and optimal vision
+              correction
+            </p>
+          </div>
+          <div class="feature-card fadeInUp delay-2">
+            <div class="feature-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3>Personalized Service</h3>
+            <p>
+              We take time to understand your lifestyle and vision needs for
+              customized solutions
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Premium Brands We Carry</h2>
+          <p>
+            From world-class lenses to premium frames, explore our trusted
+            eyewear brands.
+          </p>
+        </div>
+        <h1 class="brandSectionSideHeadings">Spectacle Lenses</h1>
+        <div class="brands-grid">
+          <div class="brand-card fadeInUp">
+            <!-- <i class="fas fa-glasses"></i> -->
+            <img
+              src="/Assets And Media/Zeiss_logo.svg.png"
+              alt=""
+              style="width: 100px"
+            />
+            <!-- <h3>ZEISS</h3> -->
+          </div>
+          <div class="brand-card fadeInUp delay-1">
+            <!-- <i class="fas fa-sun"></i>
+            <h3>Essilor</h3> -->
+            <img
+              src="/Assets And Media/pngaaa.com-3846133.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-2">
+            <!-- <i class="fas fa-eye"></i>
+            <h3>Vision Rx</h3> -->
+            <img
+              class="vision"
+              src="/Assets And Media/1700050495Vision.jpg"
+              alt=""
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-certificate"></i>
+            <h3>Rodenstock</h3> -->
+            <img
+              src="/Assets And Media/Rodenstock_(Unternehmen)_Logo.svg.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp">
+            <!-- <i class="fas fa-crown"></i>
+            <h3>Asahi</h3> -->
+            <img
+              src="/Assets And Media/asahi_specs-removebg-preview.png"
+              alt=""
+              class="asahi"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-1">
+            <!-- <i class="fas fa-shield-alt"></i>
+            <h3>Nova</h3> -->
+            <img
+              src="/Assets And Media/NOVA_Logo_-02.png"
+              alt=""
+              class="Nova"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-2">
+            <!-- <i class="fas fa-star"></i>
+            <h3>Prime</h3> -->
+            <img
+              src="/Assets And Media/1680522731prime_lenses.jpg"
+              alt=""
+              style="width: 160px"
+            />
+          </div>
+        </div>
+        <h1 class="brandSectionSideHeadings" style="margin-top: 50px">
+          Home Brand Frames
+        </h1>
+        <div class="brands-grid">
+          <div class="brand-card fadeInUp">
+            <!-- <i class="fas fa-glasses"></i>
+            <h3>Page 4</h3> -->
+            <img
+              src="/Assets And Media/profile_1623928748.png"
+              alt=""
+              class="page4"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-1">
+            <!-- <i class="fas fa-sun"></i> -->
+            <img
+              src="/Assets And Media/Crayons-Category-Banner-removebg-preview.png"
+              alt=""
+              class="page4"
+            />
+            <!-- <h1>Creyons</h1> -->
+          </div>
+          <div class="brand-card fadeInUp delay-2">
+            <!-- <i class="fas fa-eye"></i>
+            <h3>IRUS</h3> -->
+            <img
+              src="/Assets And Media/285299454_5210624715680908_350507952871764063_n.png"
+              alt=""
+              class="IRUS"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-certificate"></i>
+            <h3>David Jones</h3> -->
+            <img
+              src="/Assets And Media/375180542_875326360906656_5639159320271297046_n (1).jpg"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-certificate"></i>
+            <h3>David Jones</h3> -->
+            <img
+              src="/Assets And Media/RIO DE JAANERIO LOGO.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-certificate"></i>
+            <h3>David Jones</h3> -->
+            <img
+              src="/Assets And Media/TUULIP EYEWEAR DONE.png"
+              alt=""
+              style="width: 100px"
+            />
+          </div>
+        </div>
+        <h1 class="brandSectionSideHeadings" style="margin-top: 50px">
+          International Brands
+        </h1>
+        <div class="brands-grid">
+          <div class="brand-card fadeInUp">
+            <!-- <i class="fas fa-glasses"> </i>
+            <h3>Fossil</h3> -->
+            <img
+              src="/Assets And Media/Fossil-Logo.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-1">
+            <!-- <i class="fas fa-sun"></i>
+            <h3>Carrera</h3> -->
+            <img src="/Assets And Media/images.png" alt="" class="carrera" />
+          </div>
+          <div class="brand-card fadeInUp delay-2">
+            <!-- <i class="fas fa-eye"></i>
+            <h3>Ray-Ban</h3> -->
+            <img src="/Assets And Media/rayban.png" alt="" class="rayban" />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-certificate"></i>
+            <h3>Vogue</h3> -->
+            <img
+              src="/Assets And Media/pngfind.com-vogue-logo-png-1603570.png"
+              alt=""
+              class="vogue"
+            />
+          </div>
+          <div class="brand-card fadeInUp">
+            <!-- <i class="fas fa-crown"></i>
+            <h3>Oakley</h3> -->
+            <img src="/Assets And Media/images (1).png" alt="" class="oakley" />
+          </div>
+          <div class="brand-card fadeInUp delay-1">
+            <!-- <i class="fas fa-shield-alt"></i>
+            <h3>Calvin Klein</h3> -->
+            <img
+              src="/Assets And Media/Calvin-Klein-Platinum-ck-Logo.png"
+              alt=""
+              style="width: 120px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-2">
+            <!-- <i class="fas fa-star"></i>
+            <h3>Puma</h3> -->
+            <img
+              src="/Assets And Media/Puma-logo.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-gem"></i>
+            <h3>French Connection</h3> -->
+            <img
+              src="/Assets And Media/french.png"
+              alt=""
+              class="frenchconnection"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-gem"></i>
+            <h3>Tommy Hilfiger</h3> -->
+            <img
+              src="/Assets And Media/logo (1).png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-gem"></i>
+            <h3>Emporio Armani</h3> -->
+            <img
+              src="/Assets And Media/emporioarmani.jpg"
+              alt=""
+              class="armani"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-gem"></i>
+            <h3>Seventh Street</h3> -->
+            <img
+              src="/Assets And Media/441190703_739832361693777_7373655958643435036_n-removebg-preview.png"
+              alt=""
+              class="seventhstreet"
+            />
+          </div>
+        </div>
+        <h1 class="brandSectionSideHeadings" style="margin-top: 50px">
+          Contact lens brands
+        </h1>
+        <div class="brands-grid">
+          <div class="brand-card fadeInUp">
+            <!-- <i class="fas fa-glasses"> </i>
+            <h3>Fossil</h3> -->
+            <img
+              src="/Assets And Media/2560px-Logo_Alcon.svg.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-1">
+            <!-- <i class="fas fa-sun"></i>
+            <h3>Carrera</h3> -->
+            <img
+              src="/Assets And Media/ACUVUE-logo.png"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-2">
+            <!-- <i class="fas fa-eye"></i>
+            <h3>Ray-Ban</h3> -->
+            <img
+              src="/Assets And Media/CooperVision_Logo_2013.jpg"
+              alt=""
+              style="width: 140px"
+            />
+          </div>
+          <div class="brand-card fadeInUp delay-3">
+            <!-- <i class="fas fa-certificate"></i>
+            <h3>Vogue</h3> -->
+            <img
+              src="/Assets And Media/bausch___lomb_Logo.jpg"
+              alt=""
+              style="width: 180px"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+      <div class="container">
+        <div class="section-title" id="services">
+          <h2>Our Eye Care Services</h2>
+          <p>Comprehensive vision care for all your needs</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card fadeInUp">
+            <img
+              src="/Assets And Media/istockphoto-1272642914-640x640.jpg"
+              alt="Eye Examination"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>Comprehensive Eye Exams</h3>
+              <p>
+                Advanced computerized testing for accurate vision assessment and
+                primary eye care.
+              </p>
+              <a href="#cta-section" class="primary-btn">Book Now</a>
+            </div>
+          </div>
+          <div class="service-card fadeInUp delay-1">
+            <img
+              src="/Assets And Media/Opticians-Trust-Optical-Products-Online-1024x683.jpg"
+              alt="Eyewear Repair"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>Expert Eyewear Repair</h3>
+              <p>
+                Professional adjustments, part replacements, and maintenance to
+                keep your eyewear in top condition.
+              </p>
+              <a
+                href="https://api.whatsapp.com/send?phone=916360866609&text=Hello"
+                class="primary-btn"
+                >Contact Us</a
+              >
+            </div>
+          </div>
+          <div class="service-card fadeInUp delay-2">
+            <img
+              src="/Assets And Media/Contact-lenses-benefits-and-risks.png"
+              alt="Contact Lens Fitting"
+              class="service-img"
+            />
+            <div class="service-content">
+              <h3>Contact Lens Fitting</h3>
+              <p>
+                Specialized dispensing and training for all types of contact
+                lenses, including advanced options.
+              </p>
+              <a href="#cta-section" class="primary-btn">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Customer Testimonials</h2>
+          <p>
+            See what our valued customers have to say about their experience
+          </p>
+        </div>
+        <div class="testimonials-container">
+          <div class="testimonial-card glass-card">
+            <p class="testimonial-content">
+              "The owner was very kind and genuinely offered excellent
+              suggestions. He made sure the options aligned with my vision and
+              took time to explain each and step correctly. So far, the best
+              service I have received at any optical store. Highly appreciate
+              and recommend!"
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="/Assets And Media/unnamed.png"
+                alt="Customer"
+                class="author-img"
+              />
+              <div class="author-info">
+                <h4>Isra Kais Ali</h4>
+                <p>Review On Google Maps</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <p class="testimonial-content">
+              "Professional behaviour, as soon as possible they made it for me
+              with lenses. Thanks to them, I'm very happy to get this type of
+              services.."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="/Assets And Media/unnamed (1).png"
+                alt="Customer"
+                class="author-img"
+              />
+              <div class="author-info">
+                <h4>NABINA MONDAL</h4>
+                <p>Review On Google Maps</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <p class="testimonial-content">
+              "Offers more variations in glasses at best cost with affordable
+              discounts. Good customer merchant interaction. Overall it was nice
+              dealing with them"
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="/Assets And Media/user05.avif"
+                alt="Customer"
+                class="author-img"
+              />
+              <div class="author-info">
+                <h4>Avinash</h4>
+                <p>Review On Justdail</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Maps Section -->
+    <div class="maps-directions-container">
+      <h2 class="Mapssection-title">Find Your Way to Us</h2>
+
+      <div class="maps-wrapper" id="maps">
+        <!-- First Location -->
+        <div class="map-card">
+          <div class="map-header">
+            <h3>Main Office</h3>
+            <p>123 Business Avenue, Downtown</p>
+          </div>
+
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124418.46083258692!2d77.4568720972656!3d12.9669309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167ff9934733%3A0x9cf90ad3635f2e48!2sT%2F20%20Opticals!5e0!3m2!1sen!2sin!4v1755755044668!5m2!1sen!2sin"
+              width="600"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <div class="directions-form">
+            <div class="form-group">
+              <!-- <label for="start-main">Get Directions From:</label> -->
+              <!-- <input type="text" id="start-main" placeholder="Enter your location"> -->
+            </div>
+            <button
+              class="get-directions"
+              data-link="https://maps.app.goo.gl/iVPJMyStEVJkRrmw8"
+            >
+              Get Directions to <strong>Ashok Nagar Branch</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- Second Location -->
+        <div class="map-card">
+          <div class="map-header">
+            <h3>Retail Store</h3>
+            <p>456 Shopping Street, Westside</p>
+          </div>
+
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.076819532111!2d77.60673247454652!3d12.966936114981566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167ff9934733%3A0x9cf90ad3635f2e48!2sT%2F20%20Opticals!5e0!3m2!1sen!2sin!4v1755754600306!5m2!1sen!2sin"
+              width="600"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <div class="directions-form">
+            <div class="form-group">
+              <!-- <label for="start-retail">Get Directions From:</label> -->
+              <!-- <input type="text" id="start-retail" placeholder="Enter your location"> -->
+            </div>
+            <button
+              class="get-directions"
+              data-link="https://maps.app.goo.gl/FTmK9NmD1Ny92Av18"
+            >
+              Get Directions to <strong>Kannamangala Branch</strong>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Transform Your Vision?</h2>
+          <p>
+            Book your comprehensive eye examination today and experience the T20
+            Opticals difference
+          </p>
+          <a
+            href="https://api.whatsapp.com/send?phone=916360866609&text=Hello"
+            class="primary-btn"
+          >
+            <i class="fab fa-whatsapp"></i> Chat with Us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+<!-- Youtube Videos section -->
+ <div class="ytv-embed-wrapper">
+  <h2 class="ytv-embed-title">Featured Videos</h2>
+  <div class="ytv-video-container">
+    <div class="ytv-video-item">
+      <div class="ytv-video-player">
+        <iframe class="ytv-iframe" src="https://www.youtube.com/embed/BWsuHBcHrxM?si=_DHZM95YKJ-Xw8yl" 
+                frameborder="0" allowfullscreen 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+      <h3 class="ytv-video-title">Confused About Spectacle Lenses? Watch This Before You Buy!</h3>
+    </div>
+    
+    <div class="ytv-video-item">
+      <div class="ytv-video-player">
+        <iframe class="ytv-iframe" src="https://www.youtube.com/embed/T-mjLIEoYwo?si=Qpsg5YBUorfcUAel" 
+                frameborder="0" allowfullscreen 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+      <h3 class="ytv-video-title">Do You Really Need Computer Glasses? | Refractionist and Optician explains Blue Light Glasses
+</h3>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>T20 Opticals</h3>
+            <p>Vision care redefined.</p>
+            <div class="social-links">
+              <a
+                href="https://www.instagram.com/t20opticals/?utm_source=ig_web_button_share_sheet#"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="https://www.facebook.com/t20opticals"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="https://www.indiamart.com/t20-opticals/aboutus.html"
+                ><i class=""
+                  ><img
+                    src="/Assets And Media/INDIAMART.NS.png"
+                    alt="india mart"
+                    style="width: 25px" /></i
+              ></a>
+              <!-- <a href="#"><i class="fab fa-linkedin-in"></i></a> -->
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Contact Us</h3>
+            <div class="contact-info">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <p><strong> Ashok Nagar Branch</strong></p>
+                <p>
+                  No.41/1, Castle St. beside Fathima Bakery, Ashok Nagar,
+                  Bengaluru, Karnataka 560025
+                </p>
+              </div>
+            </div>
+            <div class="contact-info">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <p><strong> Kannamangala Branch</strong></p>
+                <p>
+                  Sandeep Vihar, AWHO, Shop no. 14, Club House, Kannamangala,
+                  Bengaluru, Karnataka 560115
+                </p>
+              </div>
+            </div>
+            <div class="contact-info">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <p>Ashok Nagar Branch : <br />+91-9845697222</p>
+                <p>
+                  Kannamangala Branch : <br />
+                  +91-6360866609
+                </p>
+              </div>
+            </div>
+            <div class="contact-info">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <p>info@t20opticals.com</p>
+              </div>
+            </div>
+            <!-- <div class="contact-info">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <p>+91 63608 66609</p>
+              </div>
+            </div> -->
+          </div>
+          <div class="footer-col">
+            <h3>Working Hours</h3>
+            <p><strong>Monday - Saturday :</strong> 11:00 AM - 8:00 PM</p>
+            <p>
+              <br /><strong> Sunday:</strong> <br />
+              Ashok Nagar Branch : 11:00 AM - 1:30 PM
+              <br />
+              Kannamangala Branch : Closed
+            </p>
+            <!-- <p><br />We work on public holidays too</p> -->
+          </div>
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 T20 Opticals. All Rights Reserved. Premium Eyewear &
+            Vision Care Specialists.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Navigation Toggle
+      const mobileToggle = document.querySelector(".mobile-toggle");
+      const navMenu = document.querySelector("nav ul");
+      const mobileIcon = mobileToggle.querySelector("i");
+      mobileToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        // Toggle between hamburger and cross
+        if (mobileIcon.classList.contains("fa-bars")) {
+          mobileIcon.classList.remove("fa-bars");
+          mobileIcon.classList.add("fa-xmark"); // OR fa-xmark if using FA6
+        } else {
+          mobileIcon.classList.remove("fa-xmark"); // OR fa-xmark
+          mobileIcon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = document.querySelectorAll("nav a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          mobileIcon.classList.remove("fa-xmark");
+          mobileIcon.classList.add("fa-bars");
+        });
+      });
+
+      // WhatsApp Modal Functionality
+      const whatsappBtn = document.getElementById("whatsappBtn");
+      const contactModal = document.getElementById("contactModal");
+      const closeModalBtn = document.querySelector(".close-modal");
+      const contactOptions = document.querySelectorAll(".contact-option");
+
+      // Open modal when WhatsApp button is clicked
+      whatsappBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        contactModal.classList.add("active");
+      });
+
+      // Close modal when close button is clicked
+      closeModalBtn.addEventListener("click", function () {
+        contactModal.classList.remove("active");
+      });
+
+      // Close modal when clicking outside the modal
+      contactModal.addEventListener("click", function (e) {
+        if (e.target === contactModal) {
+          contactModal.classList.remove("active");
+        }
+      });
+
+      // Handle contact option selection
+      contactOptions.forEach((option) => {
+        option.addEventListener("click", function () {
+          const phone = this.getAttribute("data-phone");
+          const action = this.getAttribute("data-action");
+
+          if (action === "chat") {
+            // Open general WhatsApp chat
+            window.open(
+              "https://api.whatsapp.com/send?phone=916360866609&text=Hello",
+              "_blank"
+            );
+          } else if (phone) {
+            // Open WhatsApp with specific phone number
+            window.open(`tel:${phone}`, "_self");
+          }
+
+          // Close the modal
+          contactModal.classList.remove("active");
+        });
+      });
+      // Sticky header
+      // window.addEventListener("scroll", () => {
+      //   const header = document.querySelector("header");
+      //   header.classList.toggle("sticky", window.scrollY > 0);
+      // });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 70,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Animation on scroll
+      const animateOnScroll = () => {
+        const elements = document.querySelectorAll(".fadeInUp");
+
+        elements.forEach((element) => {
+          const elementPosition = element.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+
+          if (elementPosition < screenPosition) {
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
+          }
+        });
+      };
+
+      window.addEventListener("scroll", animateOnScroll);
+      // Initial check in case elements are already in view
+      animateOnScroll();
+    </script>
+  </body>
+</html>
